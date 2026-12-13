@@ -9,11 +9,11 @@
 </head>
 <body>
   <main class="password-gate" id="password-gate">
-    <form class="password-card" id="password-form">
+    <form class="password-card" id="password-form" action="javascript:void(0)">
       <p class="eyebrow">Einlass</p>
       <h1>Bist du ein wahrer Rotweinboy?</h1>
       <label for="site-password">Passwort</label>
-      <input id="site-password" name="password" type="password" autocomplete="current-password" required>
+      <input id="site-password" type="password" autocomplete="current-password" required>
       <button class="password-submit" type="submit">Eintreten</button>
       <p class="password-error" id="password-error" role="status" aria-live="polite"></p>
     </form>
@@ -46,6 +46,6 @@
     </footer>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

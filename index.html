@@ -8,30 +8,43 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="header">
-    <a class="brand" href="#" aria-label="Rotweinboys Startseite">Rotweinboys</a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="gallery">Moments</button>
-  </header>
-
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">Selected moments</p>
-      <h1 id="page-title">Moments</h1>
-    </section>
-
-    <section class="gallery" id="gallery" aria-label="Fotogalerie" aria-live="polite">
-      <p role="status">Bilder werden geladen …</p>
-    </section>
+  <main class="password-gate" id="password-gate">
+    <form class="password-card" id="password-form">
+      <p class="eyebrow">Einlass</p>
+      <h1>Bist du ein wahrer Rotweinboy?</h1>
+      <label for="site-password">Passwort</label>
+      <input id="site-password" name="password" type="password" autocomplete="current-password" required>
+      <button class="password-submit" type="submit">Eintreten</button>
+      <p class="password-error" id="password-error" role="status" aria-live="polite"></p>
+    </form>
   </main>
 
-  <dialog class="lightbox" aria-label="Bildansicht">
-    <button class="lightbox__close" type="button" aria-label="Schließen">×</button>
-    <img class="lightbox__image" src="" alt="">
-  </dialog>
+  <div id="site-content" hidden>
+    <header class="header">
+      <a class="brand" href="#" aria-label="Rotweinboys Startseite">Rotweinboys</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="gallery">Moments</button>
+    </header>
 
-  <footer class="footer">
-    <span>© <span id="year"></span> Rotweinboys</span>
-  </footer>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Selected moments</p>
+        <h1 id="page-title">Moments</h1>
+      </section>
+
+      <section class="gallery" id="gallery" aria-label="Fotogalerie" aria-live="polite">
+        <p role="status">Bilder werden geladen …</p>
+      </section>
+    </main>
+
+    <dialog class="lightbox" aria-label="Bildansicht">
+      <button class="lightbox__close" type="button" aria-label="Schließen">×</button>
+      <img class="lightbox__image" src="" alt="">
+    </dialog>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> Rotweinboys</span>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>

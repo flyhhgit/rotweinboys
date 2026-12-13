@@ -2,6 +2,12 @@ const gallery = document.querySelector('#gallery');
 const lightbox = document.querySelector('.lightbox');
 const lightboxImage = document.querySelector('.lightbox__image');
 const closeButton = document.querySelector('.lightbox__close');
+const passwordGate = document.querySelector('#password-gate');
+const passwordForm = document.querySelector('#password-form');
+const passwordInput = document.querySelector('#site-password');
+const passwordError = document.querySelector('#password-error');
+const siteContent = document.querySelector('#site-content');
+const passwordHash = 'f0e2570f4fb39f0a6fe61a349a1baedd5a9bc952cf05bccd271078561a49a34b';
 
 async function loadGallery() {
   try {
@@ -54,6 +60,33 @@ async function loadGallery() {
   }
 }
 
+async function verifyPassword(password) {
+  const data = new TextEncoder().encode(password);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return hash === passwordHash;
+}
+
+passwordForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  passwordError.textContent = '';
+
+  try {
+    if (!(await verifyPassword(passwordInput.value))) {
+      passwordError.textContent = 'Das Passwort stimmt nicht.';
+      passwordInput.select();
+      return;
+    }
+
+    passwordGate.hidden = true;
+    siteContent.hidden = false;
+    loadGallery();
+  } catch (error) {
+    passwordError.textContent = 'Die Passwortabfrage ist gerade nicht verfügbar.';
+    console.error(error);
+  }
+});
+
 gallery.addEventListener('click', (event) => {
   const button = event.target.closest('.moment__button');
   if (!button) return;
@@ -71,4 +104,3 @@ lightbox.addEventListener('click', (event) => {
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
-loadGallery();

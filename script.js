@@ -1,14 +1,67 @@
+const gallery = document.querySelector('#gallery');
 const lightbox = document.querySelector('.lightbox');
 const lightboxImage = document.querySelector('.lightbox__image');
 const closeButton = document.querySelector('.lightbox__close');
 
-document.querySelectorAll('.moment__button').forEach((button) => {
-  button.addEventListener('click', () => {
-    const image = button.querySelector('img');
-    lightboxImage.src = image.src;
-    lightboxImage.alt = image.alt;
-    lightbox.showModal();
-  });
+async function loadGallery() {
+  try {
+    const response = await fetch('https://api.github.com/repos/flyhhgit/rotweinboys/contents/images?ref=main', {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Bildliste konnte nicht geladen werden: ${response.status}`);
+    }
+
+    const files = await response.json();
+    const images = files
+      .filter((file) => file.type === 'file' && /\.(avif|gif|jpe?g|png|webp)$/i.test(file.name))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    gallery.replaceChildren();
+
+    if (images.length === 0) {
+      const message = document.createElement('p');
+      message.textContent = 'Noch keine Bilder vorhanden.';
+      gallery.append(message);
+      return;
+    }
+
+    images.forEach((file, index) => {
+      const figure = document.createElement('figure');
+      figure.className = `moment${index === 0 || index % 4 === 3 ? ' moment--wide' : ''}`;
+
+      const button = document.createElement('button');
+      button.className = 'moment__button';
+      button.type = 'button';
+      button.setAttribute('aria-label', `Moment ${index + 1} vergrößern`);
+
+      const image = document.createElement('img');
+      image.src = `images/${encodeURIComponent(file.name)}`;
+      image.alt = `Moment ${index + 1} von Rotweinboys`;
+      image.loading = index === 0 ? 'eager' : 'lazy';
+
+      button.append(image);
+      figure.append(button);
+      gallery.append(figure);
+    });
+  } catch (error) {
+    const message = document.createElement('p');
+    message.setAttribute('role', 'alert');
+    message.textContent = 'Die Bilder konnten gerade nicht geladen werden. Bitte lade die Seite später erneut.';
+    gallery.replaceChildren(message);
+    console.error(error);
+  }
+}
+
+gallery.addEventListener('click', (event) => {
+  const button = event.target.closest('.moment__button');
+  if (!button) return;
+
+  const image = button.querySelector('img');
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  lightbox.showModal();
 });
 
 closeButton.addEventListener('click', () => lightbox.close());
@@ -18,3 +71,4 @@ lightbox.addEventListener('click', (event) => {
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+loadGallery();

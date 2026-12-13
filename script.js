@@ -24,7 +24,9 @@ async function loadGallery() {
     gallery.replaceChildren();
 
     if (images.length === 0) {
-      gallery.append(new Option('Noch keine Bilder vorhanden.', '').cloneNode());
+      const message = document.createElement('p');
+      message.textContent = 'Noch keine Bilder vorhanden.';
+      gallery.append(message);
       return;
     }
 
@@ -80,9 +82,7 @@ passwordForm.addEventListener('submit', (event) => {
 });
 
 try {
-  if (sessionStorage.getItem('rotweinboys-unlocked') === 'yes') {
-    unlockSite();
-  }
+  if (sessionStorage.getItem('rotweinboys-unlocked') === 'yes') unlockSite();
 } catch (_) {}
 
 gallery.addEventListener('click', (event) => {

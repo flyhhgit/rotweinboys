@@ -24,6 +24,8 @@ img { display: block; width: 100%; }
   padding: 24px;
 }
 
+.password-gate[hidden] { display: none; }
+
 .password-card {
   width: min(100%, 520px);
   display: grid;

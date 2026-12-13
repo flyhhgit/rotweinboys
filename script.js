@@ -29,7 +29,7 @@ async function loadGallery() {
 
     images.forEach((file, index) => {
       const figure = document.createElement('figure');
-      figure.className = `moment${index === 0 || index % 4 === 3 ? ' moment--wide' : ''}`;
+      figure.className = 'moment';
 
       const button = document.createElement('button');
       button.className = 'moment__button';
